@@ -152,7 +152,6 @@ const header = [
   '',
 ].filter((l) => l !== null).join('\n');
 
-writeFileSync(path.join(root, 'brief.md'), `${header}${body || '_This card has no description._'}\n`);
 
 const comments = issue.comments.nodes;
 if (comments.length) {
@@ -174,6 +173,12 @@ for (const [i, t] of targets.entries()) {
   results.push(await download(tok, t.url, attDir, t.label, i));
 }
 if (!results.length) rmSync(attDir, { recursive: true, force: true });
+
+// ⛔ The brief is written AFTER the downloads, so an embedded image or file can point at
+// the local copy instead of a URL the agent has no credential for.
+const localFor = new Map(results.filter((r) => r.ok).map((r) => [r.url, r.file]));
+const linkedBody = body.replace(UPLOAD, (u) => localFor.get(u) ?? u);
+writeFileSync(path.join(root, 'brief.md'), `${header}${linkedBody || '_This card has no description._'}\n`);
 
 const failed = results.filter((r) => !r.ok);
 if (failed.length) console.error(`card: ${failed.length} of ${results.length} attachment(s) failed to download`);
