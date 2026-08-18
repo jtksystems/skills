@@ -40,9 +40,12 @@ The script prints one JSON object and writes files under `~/.claude/cards/<IDENT
   "commentCount": 3,
   "attachments": [{ "ok": true, "file": "attachments/spec.pdf", "bytes": 445873, "contentType": "application/pdf" }],
   "attachmentsOk": 1, "attachmentsFailed": 0,
+  "links": [{ "url": "https://github.com/org/repo/pull/12", "title": "Fix the thing", "sourceType": "github" }],
   "skill": "ce-plan", "skillSource": "description"
 }
 ```
+
+`attachments` are **files**, downloaded to disk. `links` are URLs somebody pinned to the card and are never fetched, because the Linear token must not travel to a host Linear does not own. Links are also listed at the foot of the brief. Open one yourself if it bears on the task.
 
 `skillSource` is `argument`, `description` or `none`. It tells you where the answer came from, so a surprise is visible rather than silent.
 
@@ -50,7 +53,8 @@ The script prints one JSON object and writes files under `~/.claude/cards/<IDENT
 
 1. **Read `brief`.** Always. It is the work.
 2. **Read `comments` when `commentCount` is above zero.** Detail added after the card was written usually lives there, and it is often the part that changed the requirement.
-3. **Look at `attachments`.** Read the ones that bear on the task. A PDF or an image is evidence, not decoration.
+3. **Look at `attachments`.** Read the ones that bear on the task. A PDF or an image is evidence, not decoration. An image embedded in the description already points at its local copy, so read it from the path in the brief.
+   Check `links` too. A pinned pull request or document often carries the constraint the card assumes you know.
 4. **Resolve the skill.**
    - `skill` is set → say one line naming it and where it came from, then invoke it with the Skill tool, passing the brief path as args.
    - `skill` is null → decide from the brief. If one of the available skills clearly fits, invoke it. If none does, just do the work.
@@ -91,6 +95,7 @@ Three layers, first match wins.
 | `no issue X is visible to this token` | Wrong identifier, or no access to that team | Confirm the identifier before assuming a permissions problem. |
 | `attachment(s) failed to download` | Usually a 401, meaning a stale token | Report it. Do not pretend the evidence was read. |
 | `has no state named X` | That team uses different lane names | The error prints the real names. Pick one. |
+| `larger than the ... byte cap` | An attachment over 64MB | It was not downloaded. Say so, and open it in Linear if it matters. |
 
 ## Verify before reporting done
 
