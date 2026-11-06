@@ -8,7 +8,7 @@ MIT licensed. Take what is useful.
 
 | Skill | What it does |
 |---|---|
-| [`card`](skills/card) | Pulls a Linear issue into your session as a brief on disk, with comments and attachments, then hands off to whichever skill the card names. Moves the card and comments back when the work is done. |
+| [`card`](skills/card) | Retired. It worked on Linear cards; it now exits with a pointer to its replacement. |
 
 ## Install
 
@@ -31,7 +31,7 @@ Restart your agent afterwards. Skills are read once at session start.
 
 ## Requirements
 
-Per-skill requirements are documented in each `SKILL.md`. `card` needs Node 18 or newer and a Linear API key.
+Per-skill requirements are documented in each `SKILL.md`.
 
 ## Layout
 
