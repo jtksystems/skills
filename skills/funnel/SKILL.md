@@ -69,6 +69,6 @@ python3 scripts/check_funnel_qa.py \
 Fix every reported failure (budget overflow, missing Initial vs. Target staging, missing graduation triggers, fabricated proof in `zero_proof` mode, broken Congruency Trifecta, or missing 4-path QA) and re-run until exit code `0`.
 
 ### Step 5 — Publish to Canonical Business Repo & Macro via `business-repo-sync`
-Invoke `business-repo-sync` to write `FUNNEL.md`, append funnel KPI/graduation rules to `RULES.md` (preserving existing rules and `AGENTS.md` invariants), and mirror the updated canonical docs into Macro via **Macro MCP**.
+Invoke `business-repo-sync` to write `FUNNEL.md` (and optional split docs `FUNNEL_ASSETS.md`, `SALES_SCRIPT.md`, `SALES_SCRIPT_MEMORIZATION.md` for readability), append funnel KPI/graduation rules to `RULES.md` (preserving existing rules and `AGENTS.md` invariants, keeping funnel/script docs **on-demand** in `AGENTS.md` rather than preloaded), and mirror the updated canonical docs into Macro via **Macro MCP** (placing sprint tasks in a real Macro Tasks Project / `macro.initiatives`, not a Drive folder).
 
 **Completion criterion:** `scripts/check_funnel_qa.py` exited `0`, `FUNNEL.md` and `RULES.md` are synced cleanly to the business repo, and Macro MCP sync completed (or emitted an explicit offline-MCP sync list).

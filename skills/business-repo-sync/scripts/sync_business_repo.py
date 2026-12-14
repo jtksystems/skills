@@ -21,19 +21,39 @@ import re
 import shutil
 import sys
 
-CANON_FILES = ["BUSINESS.md", "ICP.md", "STRATEGY.md", "FUNNEL.md", "RULES.md"]
+CANON_FILES = [
+    "BUSINESS.md",
+    "ICP.md",
+    "STRATEGY.md",
+    "FUNNEL.md",
+    "FUNNEL_ASSETS.md",
+    "SALES_SCRIPT.md",
+    "SALES_SCRIPT_MEMORIZATION.md",
+    "RULES.md",
+]
 FENCE_START = "<!-- business-canon:start -->"
 FENCE_END = "<!-- business-canon:end -->"
 
-DEFAULT_AGENTS_POINTER = """## Business Canon
+DEFAULT_AGENTS_POINTER = """## Context Loading Policy
 
-Consult the canonical business files before designing offers, copy, outreach, or funnels:
+### Always Read First
+Read these core files at the start of every session to stay anchored on offer, ICP, and guardrails:
+- [BUSINESS.md](BUSINESS.md) — Executive business overview, Core Seven summary, budget, and proof stage.
+- [ICP.md](ICP.md) — Tier-locked buyer profile, disqualifiers, PCO matrix, and verbatim language bank.
+- [STRATEGY.md](STRATEGY.md) — Cold-traffic offer, Dollar ROI math, scorecards, unit economics, Big Idea, messaging, and proof plan.
+- [RULES.md](RULES.md) — Non-negotiable operating guardrails, budget caps, guarantee hygiene, and kill/pivot rules.
 
-- `BUSINESS.md` — Executive business overview, Core Seven summary, budget, and proof stage.
-- `ICP.md` — Tier-locked buyer profile, disqualifiers, PCO matrix, and verbatim language bank.
-- `STRATEGY.md` — Cold-traffic offer, Dollar ROI math, scorecards, unit economics, Big Idea, messaging, and proof plan.
-- `FUNNEL.md` — Initial (budget-constrained) funnel, Target (scale) funnel, graduation triggers, and QA checklist.
-- `RULES.md` — Non-negotiable operating guardrails, budget caps, guarantee hygiene, and kill/pivot rules."""
+### Load On-Demand Only (Do Not Preload)
+Read these only when your task directly touches that area (keeps context windows lean):
+
+| When your task touches… | Read |
+|---|---|
+| Funnel stages, stack budget, or Graduation Triggers | [FUNNEL.md](FUNNEL.md) |
+| Sales page copy, VSL, email/SMS drips, visual frames, or 4-path QA | [FUNNEL_ASSETS.md](FUNNEL_ASSETS.md) |
+| Sales call structure, discovery questions, or objection matrix | [SALES_SCRIPT.md](SALES_SCRIPT.md) |
+| Spoken-word memorization script edits | [SALES_SCRIPT_MEMORIZATION.md](SALES_SCRIPT_MEMORIZATION.md) |
+| Individual Macro doc, canvas, spreadsheet, or sprint task IDs | [.direction/macro-sync.json](.direction/macro-sync.json) |
+| Auditing `/direction` -> `/funnel` handoff only (skip in normal work) | [.direction/handoff.json](.direction/handoff.json) |"""
 
 DEFAULT_FRESH_AGENTS = f"""# Business Repository Agent Guide
 
@@ -241,12 +261,21 @@ def apply_sync(
     elif agents_resolution == "skip-scope-neutral":
         agents_action = "preserved_unchanged"
 
+    # Ensure CLAUDE.md points cleanly to AGENTS.md on fresh repos without overwriting existing CLAUDE.md
+    claude_path = os.path.join(repo_path, "CLAUDE.md")
+    claude_action = "preserved_existing" if os.path.exists(claude_path) else "unchanged"
+    if agents_resolution != "skip-scope-neutral" and os.path.exists(agents_path) and not os.path.exists(claude_path):
+        with open(claude_path, "w", encoding="utf-8") as f:
+            f.write("@AGENTS.md\n")
+        claude_action = "created_pointer"
+
     print(json.dumps({
         "status": "OK",
         "repo_path": os.path.abspath(repo_path),
         "written_files": written,
         "archived_files": archived,
         "agents_md_action": agents_action,
+        "claude_md_action": claude_action,
     }, indent=2))
     return 0
 

@@ -46,12 +46,16 @@ python3 scripts/sync_business_repo.py apply \
 
 Rules enforced by the script:
 - Preserves existing YAML frontmatter on updated files (updating `last_updated` without dropping search-index fields).
+- Writes a lean `AGENTS.md` context router (`<= ~1,000` tokens) with a two-tier **Context Loading Policy**: **Always Read First** (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`) and **Load On-Demand Only** (task-routed table for `FUNNEL.md`, `FUNNEL_ASSETS.md`, `SALES_SCRIPT*.md`, `.direction/macro-sync.json`, and archive-only `.direction/handoff.json`) so future sessions never burn ~20k+ tokens preloading irrelevant docs.
+- On fresh repos (or when `CLAUDE.md` is absent and `AGENTS.md` is not skipped), creates `CLAUDE.md` containing only `@AGENTS.md` without overwriting any existing user `CLAUDE.md`.
 - When pivoting or scrapping an old direction (`--archive-pivot`), copies the superseded `STRATEGY.md` / `BUSINESS.md` into `archives/<YYYY-MM-DD>-superseded-direction/` before writing the new direction.
 - Refuses to modify an existing `AGENTS.md` if contradictions were detected and `--confirm-contradictions-resolved` is omitted.
 
 ### Step 4 — Mirror Canonical Files to Macro via Macro MCP
-Read [references/macro-sync.md](references/macro-sync.md) and publish the 5 canonical business documents (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `FUNNEL.md`, `RULES.md`) into the user's Macro workspace using the **Macro MCP server**.
+Read [references/macro-sync.md](references/macro-sync.md) and publish the canonical business documents into the user's Macro workspace using the **Macro MCP server**.
 
+- **Read-Before-Write:** Always read existing Macro docs before pushing updates so manual user edits in Macro UI are preserved and merged.
+- **Drive Folders vs. Tasks Projects:** Put canonical docs in the `Business Canon` Drive folder (`macro.projects`), and put sprint/execution tasks in a real Macro Tasks Project (`macro.initiatives` + task `Project` property) — never file sprint tasks into a Drive folder.
 - Never commit canonical business files into a `macro-fork` codebase repository. Macro context lives in Macro workspace documents via MCP.
 - If the current harness session does not have Macro MCP tools loaded, print the exact list of updated canonical file paths and instruct the user to run the Macro sync step in a session with the `macro` MCP server active.
 

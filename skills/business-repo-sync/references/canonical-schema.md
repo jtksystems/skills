@@ -17,9 +17,13 @@ Every business repository managed by `/direction` and `/funnel` uses this standa
 | `BUSINESS.md` | `/direction` | Executive single-entry business canon: Core Seven summary, Industry `/30` verdict, founder budget & time constraints (*work with what you've got*), current proof stage (`zero_proof` or `verified`), and pointers to all canonical docs. |
 | `ICP.md` | `/direction` | Tier-locked Ideal Customer Profile: `2–5` firmographic/demographic traits (`80%` rule), operational readiness disqualifiers (`No DFY for channel-beginners`), Tier-Locked PCO Matrix, 30-Problem Frequency Table (`x/10`), and Verbatim Language Bank. |
 | `STRATEGY.md` | `/direction` | Cold-traffic front-end offer, Must-Buy tier, Five Value Drivers + Pure Dollar ROI table, Offer Part A (`/40`) & Part B (`/20`) scorecards, Unit Economics Cash Collection Multiple (`___X`), Big Idea (`/50`), Workhorse & Niche Messaging Angles (`/25`), 4-Tier Proof Audit (`/20`), and **Zero-Proof Sprint Plan** (when active). |
-| `FUNNEL.md` | `/funnel` | Budget-aware two-stage funnel blueprint: **Initial (Bootstrap) Funnel** vs. **Target (Scale) Funnel**, numeric Graduation Triggers, Congruency Trifecta, Phases 1–5 specs, KPI benchmarks, and 4-Path End-to-End Pre-Traffic QA checklist. |
+| `FUNNEL.md` | `/funnel` | Budget-aware two-stage funnel blueprint: **Initial (Bootstrap) Funnel** vs. **Target (Scale) Funnel**, numeric Graduation Triggers, Congruency Trifecta, Phases 1–5 specs, and KPI benchmarks. |
+| `FUNNEL_ASSETS.md` | `/funnel` | Optional split doc for landing page copy, VSL/No-VSL outlines, email/SMS drips, visual frames, and 4-Path Pre-Traffic QA checklist (keeps `FUNNEL.md` scannable). |
+| `SALES_SCRIPT.md` | `/funnel` | Optional standalone Strategy Session Script (discovery, pitch, objection matrix). |
+| `SALES_SCRIPT_MEMORIZATION.md` | `/funnel` | Optional clean spoken-word drill copy of the sales script (zero commentary). |
 | `RULES.md` | `/direction` + `/funnel` | Hard operating guardrails: cash/monthly budget caps, guarantee hygiene (no ranges, no uncontrolled outcomes, no work-for-free), ICP disqualifiers, `+20%` price-raise triggers, kill/pivot rules, and Initial → Target graduation rules. |
-| `AGENTS.md` | Shared | Lean context pointers (`writing-for-agents` style) telling any agent where the business canon lives. Never duplicates the body of the 5 files. |
+| `AGENTS.md` | Shared | Lean context router (`<= ~1,000` tokens, `writing-for-agents` style). Splits docs into **Always Read First** (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`) and **Load On-Demand Only** (`FUNNEL.md`, `FUNNEL_ASSETS.md`, `SALES_SCRIPT*.md`, `.direction/*.json`) so sessions never burn ~20k+ tokens preloading irrelevant docs. |
+| `CLAUDE.md` | Shared | Minimal pointer containing only `@AGENTS.md` so Claude Code loads `AGENTS.md` without duplicating rules. Never overwrites an existing user-authored `CLAUDE.md`. |
 | `.direction/handoff.json` | `/direction` → `/funnel` | Strict machine-validated handoff payload enforcing score, budget, and proof gates. |
 | `.direction/candidates.json` | `/direction` | Comparative multi-business scorecard (populated in deep-exploration mode). |
 | `.direction/verification-log.md` | `/direction` | Cited deep-research sources, verbatim review/forum evidence, and adversarial red-team challenge log. |
@@ -29,7 +33,8 @@ Every business repository managed by `/direction` and `/funnel` uses this standa
 ## 2. Fresh Repo vs. Existing Repo Behavior
 
 ### Fresh Repository (New Business or New Repo Requested)
-- Create all canonical files owned by the active skill (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`, `AGENTS.md`, and `.direction/` artifacts for `/direction`; add `FUNNEL.md` and append funnel rules to `RULES.md` for `/funnel`).
+- Create all canonical files owned by the active skill (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`, `AGENTS.md`, `CLAUDE.md` containing `@AGENTS.md`, and `.direction/` artifacts for `/direction`; add `FUNNEL.md`, optional split asset/script docs, and append funnel rules to `RULES.md` for `/funnel`).
+- Keep `AGENTS.md` lean (`<= ~1,000` tokens) using the two-tier **Context Loading Policy**: **Always Read First** (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`) vs. **Load On-Demand Only** (task-routed table for `FUNNEL.md`, `FUNNEL_ASSETS.md`, `SALES_SCRIPT*.md`, `.direction/macro-sync.json`, and archive-only `.direction/handoff.json`).
 - Use clean YAML frontmatter (`name`, `domain`, `last_updated`, `schema: business-canon/v1`) so documents are immediately indexable.
 
 ### Existing Repository (e.g. `/home/james/Business`)
@@ -75,6 +80,6 @@ Pass a JSON file to `scripts/sync_business_repo.py apply --payload <file.json>`:
     "STRATEGY.md": "# Business Strategy\n...",
     "RULES.md": "# Operating Rules\n..."
   },
-  "agents_pointer_block": "## Business Canon\n\nRead [BUSINESS.md](BUSINESS.md) for current business direction, [ICP.md](ICP.md) for buyer profile and language, [STRATEGY.md](STRATEGY.md) for offer and economics, [FUNNEL.md](FUNNEL.md) for funnel architecture, and [RULES.md](RULES.md) for hard guardrails."
+  "agents_pointer_block": "## Context Loading Policy\n\n### Always Read First\n- [BUSINESS.md](BUSINESS.md) — Executive summary, Core Seven, budget, and proof stage.\n- [ICP.md](ICP.md) — Tier-locked buyer profile, disqualifiers, and verbatim language.\n- [STRATEGY.md](STRATEGY.md) — Offer, unit economics, Big Idea, messaging, and proof plan.\n- [RULES.md](RULES.md) — Hard operating guardrails and compliance rules.\n\n### Load On-Demand Only (Do Not Preload)\nRead [FUNNEL.md](FUNNEL.md), [FUNNEL_ASSETS.md](FUNNEL_ASSETS.md), [SALES_SCRIPT.md](SALES_SCRIPT.md), [SALES_SCRIPT_MEMORIZATION.md](SALES_SCRIPT_MEMORIZATION.md), and [.direction/macro-sync.json](.direction/macro-sync.json) only when the task directly touches that area. Skip [.direction/handoff.json](.direction/handoff.json) in normal work."
 }
 ```
