@@ -5,7 +5,7 @@ description: 'Ideate, research, verify, score, and upgrade a business direction 
 
 # Direction — Core Seven Business Verification & Proof Engine
 
-Transform founder constraints or an existing business into a deeply researched, adversarially verified, rubric-scored business direction (everything minus the funnel), published to a standardized business repository and mirrored to Macro via Macro MCP, ending in a deterministic handoff gate for `/funnel`.
+Transform founder constraints or an existing business into a deeply researched, adversarially verified, rubric-scored business direction (everything minus the funnel), published to a standardized business repository, ending in a deterministic handoff gate for `/funnel`.
 
 **Canonical Rule — Work With What You've Got:** Query for and enforce the user's real cash budget (upfront capital + monthly spend cap), weekly time, and proof state from Step 1. Every recommendation, acquisition hypothesis, and proof sprint must fit inside those real constraints.
 
@@ -96,7 +96,7 @@ python3 scripts/check_handoff_gate.py \
 - **Exit `0` (`UNLOCKED`):** Handoff artifact `.direction/handoff.json` is valid and ready for `/funnel`.
 - **Exit `1` (`BLOCKED`):** **Refuse handoff to `/funnel`.** Present every failing check and remediation lever from the script output; return to Step 4 or Step 5 (or issue KILL/PIVOT).
 
-### Step 7 — Publish to Canonical Business Repo & Macro via `business-repo-sync`
-Invoke the `business-repo-sync` skill to write `BUSINESS.md`, `ICP.md`, `STRATEGY.md`, and `RULES.md` into the target business repository (creating fresh or merging non-destructively while checking `AGENTS.md` for contradictions) and mirror those canonical docs into Macro via **Macro MCP**.
+### Step 7 — Publish to Canonical Business Repo via `business-repo-sync`
+Invoke the `business-repo-sync` skill to write `BUSINESS.md`, `ICP.md`, `STRATEGY.md`, and `RULES.md` into the target business repository (creating fresh with two-tier `AGENTS.md` context loading and `CLAUDE.md` pointing to `@AGENTS.md`, or merging non-destructively while checking `AGENTS.md` for contradictions). Mirror to an external workspace only if the user explicitly requests one.
 
-**Completion criterion:** `.direction/handoff.json` exists with verified gate status, canonical business repo files are written without overwriting user `AGENTS.md` rules, and Macro sync succeeded (or printed an explicit offline-MCP sync list).
+**Completion criterion:** `.direction/handoff.json` exists with verified gate status, canonical business repo files are written without overwriting user `AGENTS.md` rules, and `CLAUDE.md` points to `@AGENTS.md` on fresh repos.

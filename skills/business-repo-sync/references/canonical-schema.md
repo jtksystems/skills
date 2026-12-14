@@ -34,7 +34,7 @@ Every business repository managed by `/direction` and `/funnel` uses this standa
 
 ### Fresh Repository (New Business or New Repo Requested)
 - Create all canonical files owned by the active skill (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`, `AGENTS.md`, `CLAUDE.md` containing `@AGENTS.md`, and `.direction/` artifacts for `/direction`; add `FUNNEL.md`, optional split asset/script docs, and append funnel rules to `RULES.md` for `/funnel`).
-- Keep `AGENTS.md` lean (`<= ~1,000` tokens) using the two-tier **Context Loading Policy**: **Always Read First** (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`) vs. **Load On-Demand Only** (task-routed table for `FUNNEL.md`, `FUNNEL_ASSETS.md`, `SALES_SCRIPT*.md`, `.direction/macro-sync.json`, and archive-only `.direction/handoff.json`).
+- Keep `AGENTS.md` lean (`<= ~1,000` tokens) using the two-tier **Context Loading Policy**: **Always Read First** (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`) vs. **Load On-Demand Only** (task-routed table for `FUNNEL.md`, `FUNNEL_ASSETS.md`, `SALES_SCRIPT*.md`, and archive-only `.direction/handoff.json`).
 - Use clean YAML frontmatter (`name`, `domain`, `last_updated`, `schema: business-canon/v1`) so documents are immediately indexable.
 
 ### Existing Repository (e.g. `/home/james/Business`)
@@ -80,6 +80,6 @@ Pass a JSON file to `scripts/sync_business_repo.py apply --payload <file.json>`:
     "STRATEGY.md": "# Business Strategy\n...",
     "RULES.md": "# Operating Rules\n..."
   },
-  "agents_pointer_block": "## Context Loading Policy\n\n### Always Read First\n- [BUSINESS.md](BUSINESS.md) — Executive summary, Core Seven, budget, and proof stage.\n- [ICP.md](ICP.md) — Tier-locked buyer profile, disqualifiers, and verbatim language.\n- [STRATEGY.md](STRATEGY.md) — Offer, unit economics, Big Idea, messaging, and proof plan.\n- [RULES.md](RULES.md) — Hard operating guardrails and compliance rules.\n\n### Load On-Demand Only (Do Not Preload)\nRead [FUNNEL.md](FUNNEL.md), [FUNNEL_ASSETS.md](FUNNEL_ASSETS.md), [SALES_SCRIPT.md](SALES_SCRIPT.md), [SALES_SCRIPT_MEMORIZATION.md](SALES_SCRIPT_MEMORIZATION.md), and [.direction/macro-sync.json](.direction/macro-sync.json) only when the task directly touches that area. Skip [.direction/handoff.json](.direction/handoff.json) in normal work."
+  "agents_pointer_block": "## Context Loading Policy\n\n### Always Read First\n- [BUSINESS.md](BUSINESS.md) — Executive summary, Core Seven, budget, and proof stage.\n- [ICP.md](ICP.md) — Tier-locked buyer profile, disqualifiers, and verbatim language.\n- [STRATEGY.md](STRATEGY.md) — Offer, unit economics, Big Idea, messaging, and proof plan.\n- [RULES.md](RULES.md) — Hard operating guardrails and compliance rules.\n\n### Load On-Demand Only (Do Not Preload)\nRead [FUNNEL.md](FUNNEL.md), [FUNNEL_ASSETS.md](FUNNEL_ASSETS.md), [SALES_SCRIPT.md](SALES_SCRIPT.md), and [SALES_SCRIPT_MEMORIZATION.md](SALES_SCRIPT_MEMORIZATION.md) only when the task directly touches that area. Skip [.direction/handoff.json](.direction/handoff.json) in normal work."
 }
 ```

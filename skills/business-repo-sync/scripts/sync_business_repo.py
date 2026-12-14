@@ -52,7 +52,6 @@ Read these only when your task directly touches that area (keeps context windows
 | Sales page copy, VSL, email/SMS drips, visual frames, or 4-path QA | [FUNNEL_ASSETS.md](FUNNEL_ASSETS.md) |
 | Sales call structure, discovery questions, or objection matrix | [SALES_SCRIPT.md](SALES_SCRIPT.md) |
 | Spoken-word memorization script edits | [SALES_SCRIPT_MEMORIZATION.md](SALES_SCRIPT_MEMORIZATION.md) |
-| Individual Macro doc, canvas, spreadsheet, or sprint task IDs | [.direction/macro-sync.json](.direction/macro-sync.json) |
 | Auditing `/direction` -> `/funnel` handoff only (skip in normal work) | [.direction/handoff.json](.direction/handoff.json) |"""
 
 DEFAULT_FRESH_AGENTS = f"""# Business Repository Agent Guide

@@ -5,7 +5,7 @@ description: 'Design a budget-aware, two-stage end-to-end acquisition and sales 
 
 # Funnel — Two-Stage Acquisition & Conversion Architecture
 
-Transform a verified `/direction` handoff into an end-to-end 5-phase funnel (`Clicks → Calls → Shows → Closes → Conversions`) tailored to the verified Core Seven, real cash/time budget, and proof state — written to `FUNNEL.md` and `RULES.md` in the business repo and mirrored to Macro via Macro MCP.
+Transform a verified `/direction` handoff into an end-to-end 5-phase funnel (`Clicks → Calls → Shows → Closes → Conversions`) tailored to the verified Core Seven, real cash/time budget, and proof state — written to `FUNNEL.md` (plus optional split asset/script docs) and `RULES.md` in the business repo.
 
 **Canonical Rule — Work With What You've Got:** Confirm the user's real cash budget, monthly spend cap, weekly hours, and proof state before designing any funnel piece. When budget or proof constrains running the full paid-ads stack immediately, design **both** an **Initial (Bootstrap) Funnel** you can execute today *and* the **Target (Scale) Funnel** you are aiming for, connected by explicit numeric **Graduation Triggers**.
 
@@ -68,7 +68,7 @@ python3 scripts/check_funnel_qa.py \
 
 Fix every reported failure (budget overflow, missing Initial vs. Target staging, missing graduation triggers, fabricated proof in `zero_proof` mode, broken Congruency Trifecta, or missing 4-path QA) and re-run until exit code `0`.
 
-### Step 5 — Publish to Canonical Business Repo & Macro via `business-repo-sync`
-Invoke `business-repo-sync` to write `FUNNEL.md` (and optional split docs `FUNNEL_ASSETS.md`, `SALES_SCRIPT.md`, `SALES_SCRIPT_MEMORIZATION.md` for readability), append funnel KPI/graduation rules to `RULES.md` (preserving existing rules and `AGENTS.md` invariants, keeping funnel/script docs **on-demand** in `AGENTS.md` rather than preloaded), and mirror the updated canonical docs into Macro via **Macro MCP** (placing sprint tasks in a real Macro Tasks Project / `macro.initiatives`, not a Drive folder).
+### Step 5 — Publish to Canonical Business Repo via `business-repo-sync`
+Invoke `business-repo-sync` to write `FUNNEL.md` (and optional split docs `FUNNEL_ASSETS.md`, `SALES_SCRIPT.md`, `SALES_SCRIPT_MEMORIZATION.md` for readability) and append funnel KPI/graduation rules to `RULES.md`, preserving existing rules and keeping funnel/script docs **on-demand** in `AGENTS.md` rather than preloaded. Mirror to an external workspace only if the user explicitly requests one.
 
-**Completion criterion:** `scripts/check_funnel_qa.py` exited `0`, `FUNNEL.md` and `RULES.md` are synced cleanly to the business repo, and Macro MCP sync completed (or emitted an explicit offline-MCP sync list).
+**Completion criterion:** `scripts/check_funnel_qa.py` exited `0`, and `FUNNEL.md` and `RULES.md` are synced cleanly to the business repo with lean two-tier `AGENTS.md` routing.

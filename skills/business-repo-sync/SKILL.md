@@ -1,11 +1,11 @@
 ---
 name: business-repo-sync
-description: 'Scaffold or non-destructively update a canonical business repository and mirror its core documents to Macro via Macro MCP. Use at the publishing stage of /direction or /funnel, or when creating or syncing a standardized business repo.'
+description: 'Scaffold or non-destructively update a canonical business repository with lean context-loading pointers in AGENTS.md and CLAUDE.md. Use at the publishing stage of /direction or /funnel, or when creating or syncing a standardized business repo.'
 ---
 
-# Business Repo & Macro Sync
+# Business Repo Sync
 
-Publish the outputs of `/direction` and `/funnel` into a standardized business repository and mirror those canonical files into Macro via **Macro MCP** so Macro's agent always has live business context without searching repos.
+Publish the outputs of `/direction` and `/funnel` into a standardized, workspace-agnostic business repository with clean two-tier context loading in `AGENTS.md` (and `CLAUDE.md` pointing to `@AGENTS.md`).
 
 Read [references/canonical-schema.md](references/canonical-schema.md) for the exact file contract and frontmatter rules.
 
@@ -46,22 +46,22 @@ python3 scripts/sync_business_repo.py apply \
 
 Rules enforced by the script:
 - Preserves existing YAML frontmatter on updated files (updating `last_updated` without dropping search-index fields).
-- Writes a lean `AGENTS.md` context router (`<= ~1,000` tokens) with a two-tier **Context Loading Policy**: **Always Read First** (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`) and **Load On-Demand Only** (task-routed table for `FUNNEL.md`, `FUNNEL_ASSETS.md`, `SALES_SCRIPT*.md`, `.direction/macro-sync.json`, and archive-only `.direction/handoff.json`) so future sessions never burn ~20k+ tokens preloading irrelevant docs.
+- Writes a lean `AGENTS.md` context router (`<= ~1,000` tokens) with a two-tier **Context Loading Policy**: **Always Read First** (`BUSINESS.md`, `ICP.md`, `STRATEGY.md`, `RULES.md`) and **Load On-Demand Only** (task-routed table for `FUNNEL.md`, `FUNNEL_ASSETS.md`, `SALES_SCRIPT*.md`, and archive-only `.direction/handoff.json`) so future sessions never burn ~20k+ tokens preloading irrelevant docs.
 - On fresh repos (or when `CLAUDE.md` is absent and `AGENTS.md` is not skipped), creates `CLAUDE.md` containing only `@AGENTS.md` without overwriting any existing user `CLAUDE.md`.
 - When pivoting or scrapping an old direction (`--archive-pivot`), copies the superseded `STRATEGY.md` / `BUSINESS.md` into `archives/<YYYY-MM-DD>-superseded-direction/` before writing the new direction.
 - Refuses to modify an existing `AGENTS.md` if contradictions were detected and `--confirm-contradictions-resolved` is omitted.
 
-### Step 4 — Mirror Canonical Files to Macro via Macro MCP
-Read [references/macro-sync.md](references/macro-sync.md) and publish the canonical business documents into the user's Macro workspace using the **Macro MCP server**.
+### Step 4 — Optional External Workspace Mirror (Only If User Configured One)
+Git in the target business repository is the canonical source of truth. Do **not** assume any specific external workspace tool.
 
-- **Read-Before-Write:** Always read existing Macro docs before pushing updates so manual user edits in Macro UI are preserved and merged.
-- **Drive Folders vs. Tasks Projects:** Put canonical docs in the `Business Canon` Drive folder (`macro.projects`), and put sprint/execution tasks in a real Macro Tasks Project (`macro.initiatives` + task `Project` property) — never file sprint tasks into a Drive folder.
-- Never commit canonical business files into a `macro-fork` codebase repository. Macro context lives in Macro workspace documents via MCP.
-- If the current harness session does not have Macro MCP tools loaded, print the exact list of updated canonical file paths and instruct the user to run the Macro sync step in a session with the `macro` MCP server active.
+If (and only if) the user asks to mirror canonical docs into an external workspace (e.g., Notion, Linear, Confluence, Google Docs, or another MCP-connected workspace):
+- **Read-Before-Write:** Always read existing remote docs before pushing updates so manual edits made in the external UI are preserved and merged.
+- **Update in Place:** Track remote IDs in a local sync manifest (e.g., `.direction/workspace-sync.json`) and update existing docs in place rather than creating duplicates.
+- **Keep Codebases Separate:** Never commit canonical business files into an unrelated application codebase repository.
 
 ## Completion Criteria
 Sync is complete only when:
 1. `scripts/sync_business_repo.py apply` exited `0` with zero unhandled `AGENTS.md` contradictions.
 2. Every existing user rule in `AGENTS.md` and YAML frontmatter in existing files remains intact.
-3. All owned canonical files are written cleanly inside the target repo boundary.
-4. Macro MCP sync succeeded (or explicitly reported an offline-MCP handoff note with exact files to sync).
+3. All owned canonical files are written cleanly inside the target repo boundary (with `CLAUDE.md` pointing to `@AGENTS.md` on fresh repos).
+4. If the user explicitly requested an external workspace mirror, that mirror succeeded without clobbering manual edits.
